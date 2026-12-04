@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimanchor"
+version = "1.0.0"
+description = "Deterministic checker: is each claim in an answer grounded in a reference?"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+claimanchor = "claimanchor.cli:main"
+
+[tool.setuptools]
+packages = ["claimanchor", "claimanchor.web"]
+
+[tool.setuptools.package-data]
+"claimanchor.web" = ["static/*"]

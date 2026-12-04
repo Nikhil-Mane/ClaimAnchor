@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimAnchor: Grounded or Not</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>ClaimAnchor</h1>
+    <p>Check whether each claim in an answer is grounded in your reference policy.</p>
+  </header>
+
+  <main>
+    <form id="form">
+      <div class="inputs">
+        <section>
+          <div class="field-head">
+            <label for="reference">Reference policy</label>
+            <label class="file">Open file<input type="file" data-target="reference" accept=".txt,.md,text/plain"></label>
+          </div>
+          <textarea id="reference" rows="10" placeholder="Paste the policy here. Start a line with [REQUIRED] if an answer must mention it."></textarea>
+        </section>
+        <section>
+          <div class="field-head">
+            <label for="answer">Answer to check</label>
+            <label class="file">Open file<input type="file" data-target="answer" accept=".txt,.md,text/plain"></label>
+          </div>
+          <textarea id="answer" rows="10" placeholder="Paste the AI-generated answer here. Each sentence is checked as one claim."></textarea>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submit" class="primary">Check claims</button>
+        <button type="button" id="example">Load example</button>
+        <button type="button" id="clear">Clear</button>
+        <label class="toggle">
+          <input type="checkbox" id="extended">
+          Show contradicted and off-topic
+        </label>
+      </div>
+    </form>
+
+    <p id="error" role="alert" hidden></p>
+
+    <section id="results" aria-live="polite" hidden>
+      <div class="results-head">
+        <h2>Results</h2>
+        <button type="button" id="download">Download JSON</button>
+      </div>
+      <ul id="summary"></ul>
+      <ol id="claims"></ol>
+      <div id="missing" hidden>
+        <h3>Required facts the answer omitted</h3>
+        <ul id="missing-list"></ul>
+      </div>
+    </section>
+
+    <details>
+      <summary>What the verdicts mean</summary>
+      <dl>
+        <dt>Supported</dt><dd>Every key term, number and negation is matched by the reference.</dd>
+        <dt>Partially supported</dt><dd>Only some of the claim is backed by the reference.</dd>
+        <dt>Unsupported</dt><dd>The reference does not establish the claim.</dd>
+        <dt>Contradicted</dt><dd>Same topic, but a different number or reversed negation.</dd>
+        <dt>Off topic</dt><dd>No key terms in common with the reference.</dd>
+      </dl>
+      <p>ClaimAnchor matches words, not meaning. Review the evidence before relying on a verdict.</p>
+    </details>
+  </main>
+</body>
+</html>

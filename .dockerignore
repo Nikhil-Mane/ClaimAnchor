@@ -1,0 +1,6 @@
+*
+!claimanchor/
+!tests/
+!samples/
+**/__pycache__
+**/*.pyc

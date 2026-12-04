@@ -1,0 +1,4 @@
+[REQUIRED] Customers may request a refund within 30 days of purchase.
+A receipt is required for every refund.
+Gift cards cannot be refunded.
+Standard shipping takes 5 business days.
